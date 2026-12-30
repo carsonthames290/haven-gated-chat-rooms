@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database, Json } from "@/integrations/supabase/types";
+import { canUseScreenShare } from "@/lib/screen-share-access";
 
 type Share = Database["public"]["Tables"]["room_screen_shares"]["Row"];
 type Signal = Database["public"]["Tables"]["room_screen_signals"]["Row"];
@@ -118,7 +119,7 @@ export function useScreenShare(roomId: string, userId: string, enabled: boolean)
       if (disposed || !members) return;
       for (const [id, peer] of peers.current) {
         const member = members.find((m) => m.user_id === peer.userId);
-        if (!member || member.status !== "approved" || ["ban", "challenge"].includes(member.moderation_action) || (["mute", "timeout"].includes(member.moderation_action) && Date.parse(member.moderation_until ?? "") > Date.now())) {
+        if (!canUseScreenShare(member ? { ...member, moderation_reason: "" } : undefined, Date.now())) {
           closePeer(id);
           if (watchConnection.current === id) stopWatching();
         }

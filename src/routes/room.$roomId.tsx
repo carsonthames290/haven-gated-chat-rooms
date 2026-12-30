@@ -12,6 +12,7 @@ import { activeModeration, remainingTime, type ModerationState } from "@/lib/mod
 import { ChallengePlayer } from "@/components/ChallengePlayer";
 import { ScreenShare } from "@/components/ScreenShare";
 import { useScreenShare } from "@/lib/use-screen-share";
+import { canUseScreenShare } from "@/lib/screen-share-access";
 
 export const Route = createFileRoute("/room/$roomId")({
   head: () => ({
@@ -61,7 +62,7 @@ function Room({ roomId, userId }: { roomId: string; userId: string }) {
   const slowWait = restriction === "slow" && lastMine ? Math.max(0, Math.ceil((Date.parse(lastMine.created_at) + 30000 - now) / 1000)) : 0;
   const challenged = restriction === "challenge";
   const cannotSend = !approved || timedOut || challenged || restriction === "mute" || slowWait > 0;
-  const screen = useScreenShare(roomId, userId, Boolean(approved && !timedOut && !challenged && restriction !== "mute"));
+  const screen = useScreenShare(roomId, userId, canUseScreenShare(me, now));
   const pending = members.filter((m) => m.status === "pending");
   const inRoom = members.filter((m) => m.status === "approved" && m.moderation_action !== "ban");
   const banned = members.filter((m) => m.moderation_action === "ban");

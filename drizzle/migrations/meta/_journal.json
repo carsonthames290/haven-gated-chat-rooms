@@ -57,6 +57,13 @@
       "when": 1798597035494,
       "tag": "0007_private_room_screen_sharing",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798597175025,
+      "tag": "0008_screen_access_expiry_handling",
+      "breakpoints": true
     }
   ]
 }
