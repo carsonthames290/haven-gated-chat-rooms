@@ -126,6 +126,78 @@ export type Database = {
           },
         ]
       }
+      room_screen_shares: {
+        Row: {
+          expires_at: string
+          id: string
+          room_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          expires_at?: string
+          id?: string
+          room_id: string
+          user_id?: string
+        }
+        Update: {
+          expires_at?: string
+          id?: string
+          room_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "room_screen_shares_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      room_screen_signals: {
+        Row: {
+          connection_id: string
+          created_at: string
+          id: string
+          kind: string
+          payload: NonNullable<Json>
+          recipient_id: string
+          sender_id: string
+          share_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          connection_id: string
+          created_at?: string
+          id?: string
+          kind: string
+          payload?: NonNullable<Json>
+          recipient_id: string
+          sender_id?: string
+          share_id: string
+        }
+        Update: {
+          connection_id?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          payload?: NonNullable<Json>
+          recipient_id?: string
+          sender_id?: string
+          share_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "room_screen_signals_share_id_fkey"
+            columns: ["share_id"]
+            isOneToOne: false
+            referencedRelation: "room_screen_shares"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       rooms: {
         Row: {
           code: string
@@ -159,6 +231,10 @@ export type Database = {
       assign_room_challenge: {
         Args: { _key: string; _reason?: string; _room: string; _user: string }
         Returns: undefined
+      }
+      can_use_room_screen: {
+        Args: { _room: string; _user: string }
+        Returns: boolean
       }
       chess_apply: {
         Args: {

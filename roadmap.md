@@ -1,11 +1,10 @@
 # Completed punishments
 - [ ] Generate a fresh punishment when the member finished that one before.
 
-# Game requests
-- [ ] Let one member request a game; on accept, open the game panel and copy a shared code for both. Blocked on the game's room-creation API.
-- [ ] Give the host the game code first, then show/copy for the other players. Blocked on the game's room-creation API.
-- [ ] Ship the API request form for unofun.mathfun.workers.dev.
-- [ ] Open unofun.mathfun.workers.dev beside the chat instead of redirecting away.
+# Screen sharing
+- [ ] Remove all game integration and restore the original chat layout.
+- [ ] Let members choose a Chrome tab to share and let other approved members watch inside the room.
+- [ ] Verify sharing, viewing, stopping, and the mobile layout.
 
 # Completed work (archived)
 - [x] Host moderation with timed expiry, member controls, duration selection.
