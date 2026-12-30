@@ -23,6 +23,7 @@ export type Database = {
           room_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -57,6 +58,7 @@ export type Database = {
           name_key: string | null
           security_question: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string
@@ -87,6 +89,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           challenge_id?: string | null
           challenge_key?: string | null
@@ -131,6 +134,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
